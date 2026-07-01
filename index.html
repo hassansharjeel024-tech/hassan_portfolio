@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Muhammad Hassan Sharjeel – Software Engineer & BSSE Student. Portfolio showcasing projects, skills, and contact information.">
+    <meta name="keywords" content="Muhammad Hassan Sharjeel, portfolio, software engineer, BSSE, developer, projects, COMSATS">
+    <meta name="author" content="Muhammad Hassan Sharjeel">
+    <title>Muhammad Hassan Sharjeel | Portfolio</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Particles Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Color Theme Selector -->
+    <div class="color-theme-selector" id="themeSelector">
+        <div class="theme-toggle-btn" id="themeToggleBtn">
+            <i class="fas fa-palette"></i>
+        </div>
+        <div class="theme-options" id="themeOptions">
+            <div class="theme-option active" data-color="#6C63FF" title="Purple"></div>
+            <div class="theme-option" data-color="#FF6584" title="Pink"></div>
+            <div class="theme-option" data-color="#20B2AA" title="Teal"></div>
+            <div class="theme-option" data-color="#FFA500" title="Orange"></div>
+            <div class="theme-option" data-color="#00D4AA" title="Mint"></div>
+        </div>
+    </div>
+
+    <!-- Dark/Light Mode Toggle -->
+    <div class="mode-toggle" id="modeToggle">
+        <i class="fas fa-sun" id="modeIcon"></i>
+    </div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <a href="#home" class="logo-link">MHS<span class="dot">.</span></a>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="CV-Muhammad Hassan Sharjeel.pdf" class="btn-cv" download id="downloadCV">
+                <i class="fas fa-download"></i> Download CV
+            </a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-close" id="mobileClose">
+            <i class="fas fa-times"></i>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="#home" class="mobile-nav-link">Home</a></li>
+            <li><a href="#about" class="mobile-nav-link">About</a></li>
+            <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+            <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+            <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+        <div class="mobile-social">
+            <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:muhammadhassan@example.com"><i class="fas fa-envelope"></i></a>
+        </div>
+    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="home">
+        <div class="hero-left">
+            <div class="social-sidebar">
+                <div class="sidebar-line"></div>
+                <div class="sidebar-links">
+                    <a href="https://github.com/" target="_blank" class="sidebar-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/" target="_blank" class="sidebar-link" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:muhammadhassan@example.com" class="sidebar-link" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+                <div class="sidebar-line"></div>
+            </div>
+        </div>
+
+        <div class="hero-center">
+            <div class="profile-container">
+                <div class="profile-ring ring-1"></div>
+                <div class="profile-ring ring-2"></div>
+                <div class="profile-ring ring-3"></div>
+                <div class="profile-image-wrapper">
+                    <div class="profile-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                <div class="profile-badge">
+                    <i class="fas fa-code"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="hero-content">
+                <p class="hero-greeting animate-fadeUp">Hello, I'm 👋</p>
+                <h1 class="hero-name animate-fadeUp delay-1">Muhammad Hassan Sharjeel</h1>
+                <h2 class="hero-role animate-fadeUp delay-2">
+                    <span id="typed-text"></span><span class="typing-cursor">|</span>
+                </h2>
+                <p class="hero-description animate-fadeUp delay-3">
+                    I'm a passionate Software Engineering student dedicated to building 
+                    innovative and scalable software solutions. I specialize in 
+                    crafting seamless digital experiences with clean, efficient code.
+                </p>
+                <div class="hero-tags animate-fadeUp delay-4">
+                    <span class="tag">Python</span>
+                    <span class="tag">Java</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">HTML/CSS</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">Git</span>
+                    <span class="tag">OOP</span>
+                </div>
+                <div class="hero-buttons animate-fadeUp delay-5">
+                    <a href="#about" class="btn btn-primary">
+                        <span>About Me</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#projects" class="btn btn-secondary">
+                        <span>My Projects</span>
+                        <i class="fas fa-briefcase"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <span>Contact</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <p>Scroll Down</p>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section class="section about-section" id="about">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Get to know me</span>
+                <h2 class="section-title">About <span class="highlight">Me</span></h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-image-col" data-aos="fade-right" data-aos-delay="200">
+                    <div class="about-image-wrapper">
+                        <div class="about-image-placeholder">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="about-image-decoration">
+                            <div class="deco-dot deco-1"></div>
+                            <div class="deco-dot deco-2"></div>
+                            <div class="deco-line"></div>
+                        </div>
+                        <div class="about-stats">
+                            <div class="stat-card">
+                                <span class="stat-number" data-count="3">0</span><span class="stat-symbol">+</span>
+                                <p>Years of Learning</p>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number" data-count="15">0</span><span class="stat-symbol">+</span>
+                                <p>Projects Done</p>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number" data-count="10">0</span><span class="stat-symbol">+</span>
+                                <p>Technologies</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-content-col" data-aos="fade-left" data-aos-delay="300">
+                    <h3 class="about-subtitle">Who am I?</h3>
+                    <p class="about-text">
+                        I am <strong>Muhammad Hassan Sharjeel</strong>, a dedicated Software Engineering student with a strong passion 
+                        for software development and problem solving. I thrive on turning complex problems 
+                        into elegant, efficient solutions.
+                    </p>
+                    <p class="about-text">
+                        With experience spanning programming, web development, and database management, 
+                        I am constantly expanding my skill set and staying up-to-date with the latest 
+                        technologies and industry practices.
+                    </p>
+                    <p class="about-text">
+                        I believe in writing clean, maintainable code and am always eager to take on 
+                        new challenges that push the boundaries of my knowledge.
+                    </p>
+
+                    <div class="about-info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <span class="info-label">Degree</span>
+                                <span class="info-value">BS Software Engineering</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-university"></i>
+                            <div>
+                                <span class="info-label">University</span>
+                                <span class="info-value">COMSATS University Islamabad</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <span class="info-label">Location</span>
+                                <span class="info-value">Pakistan</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <span class="info-label">Email</span>
+                                <span class="info-value">muhammadhassan@email.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="CV-Muhammad Hassan Sharjeel.pdf" class="btn btn-primary" download>
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SKILLS SECTION ========== -->
+    <section class="section skills-section" id="skills">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">What I know</span>
+                <h2 class="section-title">My <span class="highlight">Skills</span></h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="skills-tabs" data-aos="fade-up" data-aos-delay="200">
+                <button class="skills-tab active" data-tab="languages">Languages</button>
+                <button class="skills-tab" data-tab="web">Web Dev</button>
+                <button class="skills-tab" data-tab="tools">Tools & DB</button>
+            </div>
+
+            <div class="skills-content active" id="languages" data-aos="fade-up" data-aos-delay="300">
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fab fa-python"></i></div>
+                        <h4>Python</h4>
+                        <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fab fa-java"></i></div>
+                        <h4>Java</h4>
+                        <div class="skill-bar"><div class="skill-progress" data-width="80"></div></div>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-copyright"></i></div>
+                        <h4>C/C++</h4>
+                        <div class="skill-bar"><div class="skill-progress" data-width="75"></div></div>
+                        <span class="skill-percent">75%</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-code"></i></div>
+                        <h4>C#</h4>
+                        <div class="skill-bar"><div class="skill-progress" data-width="65"></div></div>
+                        <span class="skill-percent">65%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-content" id="web" data-aos="fade-up" data-aos-delay="300">
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                        <h4>HTML5</h4>
+                        <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                        <h4>CSS3</h4>
+                        <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fab fa-js"></i></div>
+                        <h4>JavaScript</h4>
+                        <div class="skill-bar"><div class="skill-progress" data-width="75"></div></div>
+                        <span class="skill-percent">75%</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-server"></i></div>
+                        <h4>PHP</h4>
+                        <div class="skill-bar"><div class="skill-progress" data-width="60"></div></div>
+                        <span class="skill-percent">60%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-content" id="tools" data-aos="fade-up" data-aos-delay="300">
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-database"></i></div>
+                        <h4>MySQL</h4>
+                        <div class="skill-bar"><div class="skill-progress" data-width="80"></div></div>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+                        <h4>Git/GitHub</h4>
+                        <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-fire"></i></div>
+                        <h4>Firebase</h4>
+                        <div class="skill-bar"><div class="skill-progress" data-width="70"></div></div>
+                        <span class="skill-percent">70%</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-project-diagram"></i></div>
+                        <h4>OOP / DSA</h4>
+                        <div class="skill-bar"><div class="skill-progress" data-width="80"></div></div>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech stack floating icons -->
+            <div class="tech-stack" data-aos="fade-up" data-aos-delay="400">
+                <h3 class="tech-stack-title">Tech Stack</h3>
+                <div class="tech-icons">
+                    <div class="tech-item" title="Python"><i class="fab fa-python"></i><span>Python</span></div>
+                    <div class="tech-item" title="Java"><i class="fab fa-java"></i><span>Java</span></div>
+                    <div class="tech-item" title="JavaScript"><i class="fab fa-js-square"></i><span>JS</span></div>
+                    <div class="tech-item" title="HTML5"><i class="fab fa-html5"></i><span>HTML5</span></div>
+                    <div class="tech-item" title="CSS3"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+                    <div class="tech-item" title="GitHub"><i class="fab fa-github"></i><span>GitHub</span></div>
+                    <div class="tech-item" title="Database"><i class="fas fa-database"></i><span>MySQL</span></div>
+                    <div class="tech-item" title="Linux"><i class="fab fa-linux"></i><span>Linux</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROJECTS SECTION ========== -->
+    <section class="section projects-section" id="projects">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">What I've built</span>
+                <h2 class="section-title">My <span class="highlight">Projects</span></h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="projects-filter" data-aos="fade-up" data-aos-delay="200">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="software">Software</button>
+                <button class="filter-btn" data-filter="db">Database</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+
+                <div class="project-card" data-category="software" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-image">
+                        <div class="project-img-placeholder">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                                <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="project-tag">Java</span>
+                            <span class="project-tag">OOP</span>
+                            <span class="project-tag">MySQL</span>
+                        </div>
+                        <h3 class="project-title">Hospital Management System</h3>
+                        <p class="project-desc">A comprehensive hospital management system featuring patient records, appointment scheduling, and staff management with a clean GUI interface.</p>
+                        <div class="project-footer">
+                            <span class="project-category"><i class="fas fa-tag"></i> Software</span>
+                            <a href="#" class="project-more">View Details <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="web" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-image">
+                        <div class="project-img-placeholder">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                                <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">CSS</span>
+                            <span class="project-tag">JavaScript</span>
+                        </div>
+                        <h3 class="project-title">E-Commerce Website</h3>
+                        <p class="project-desc">A fully responsive e-commerce platform with product listings, shopping cart, and checkout functionality built with vanilla web technologies.</p>
+                        <div class="project-footer">
+                            <span class="project-category"><i class="fas fa-tag"></i> Web</span>
+                            <a href="#" class="project-more">View Details <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="db" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-image">
+                        <div class="project-img-placeholder">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                                <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="project-tag">MySQL</span>
+                            <span class="project-tag">PHP</span>
+                            <span class="project-tag">CSS</span>
+                        </div>
+                        <h3 class="project-title">Movie Ticket Booking System</h3>
+                        <p class="project-desc">A database-driven movie ticket booking system with seat selection, booking management, and admin panel for cinema management.</p>
+                        <div class="project-footer">
+                            <span class="project-category"><i class="fas fa-tag"></i> Database</span>
+                            <a href="#" class="project-more">View Details <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="software" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-image">
+                        <div class="project-img-placeholder">
+                            <i class="fas fa-sort-amount-up"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                                <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="project-tag">C++</span>
+                            <span class="project-tag">DSA</span>
+                            <span class="project-tag">Algorithms</span>
+                        </div>
+                        <h3 class="project-title">DSA Visualizer</h3>
+                        <p class="project-desc">An interactive data structures and algorithms visualizer demonstrating sorting, searching, and graph traversal algorithms in real-time.</p>
+                        <div class="project-footer">
+                            <span class="project-category"><i class="fas fa-tag"></i> Software</span>
+                            <a href="#" class="project-more">View Details <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="web" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-image">
+                        <div class="project-img-placeholder">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                                <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">CSS</span>
+                        </div>
+                        <h3 class="project-title">Task Manager App</h3>
+                        <p class="project-desc">A feature-rich task management application with drag-and-drop, priority sorting, categories, and local storage persistence.</p>
+                        <div class="project-footer">
+                            <span class="project-category"><i class="fas fa-tag"></i> Web</span>
+                            <a href="#" class="project-more">View Details <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="db" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-image">
+                        <div class="project-img-placeholder">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                                <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="project-tag">MySQL</span>
+                            <span class="project-tag">Java</span>
+                            <span class="project-tag">OOP</span>
+                        </div>
+                        <h3 class="project-title">Student Information System</h3>
+                        <p class="project-desc">A complete student information management system with enrollment, grade tracking, attendance, and report generation capabilities.</p>
+                        <div class="project-footer">
+                            <span class="project-category"><i class="fas fa-tag"></i> Database</span>
+                            <a href="#" class="project-more">View Details <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EDUCATION SECTION ========== -->
+    <section class="section education-section" id="education">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">My background</span>
+                <h2 class="section-title">Education & <span class="highlight">Experience</span></h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <span class="timeline-year">2024 – Present</span>
+                            <span class="timeline-type education">Education</span>
+                        </div>
+                        <h3>BS Software Engineering</h3>
+                        <h4>COMSATS University Islamabad</h4>
+                        <p>Pursuing Bachelor's degree in Software Engineering (Roll No. FA24-BSSE-030) with a focus on software development, data structures, algorithms, and database systems.</p>
+                        <div class="timeline-tags">
+                            <span>OOP</span><span>DSA</span><span>DBMS</span><span>SE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-left" data-aos-delay="200">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <span class="timeline-year">2020 – 2022</span>
+                            <span class="timeline-type education">Education</span>
+                        </div>
+                        <h3>Intermediate (FSc Pre-Engineering)</h3>
+                        <h4>Government College</h4>
+                        <p>Completed Intermediate studies with a focus on Mathematics, Physics, and Computer Science with excellent academic performance.</p>
+                        <div class="timeline-tags">
+                            <span>Mathematics</span><span>Physics</span><span>Computer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-right" data-aos-delay="300">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <span class="timeline-year">2023 – Present</span>
+                            <span class="timeline-type experience">Projects</span>
+                        </div>
+                        <h3>Freelance Developer</h3>
+                        <h4>Self-Employed</h4>
+                        <p>Worked on various freelance projects involving web development, software applications, and database design for local clients.</p>
+                        <div class="timeline-tags">
+                            <span>Web Dev</span><span>Java</span><span>MySQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section class="section contact-section" id="contact">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Let's talk</span>
+                <h2 class="section-title">Get In <span class="highlight">Touch</span></h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info" data-aos="fade-right" data-aos-delay="200">
+                    <h3>Let's work together!</h3>
+                    <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out!</p>
+
+                    <div class="contact-cards">
+                        <div class="contact-card">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <span class="contact-label">Email</span>
+                                <a href="mailto:muhammadhassan@email.com" class="contact-value">muhammadhassan@email.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <span class="contact-label">Phone</span>
+                                <a href="tel:+92XXXXXXXXXX" class="contact-value">+92 XXX XXXXXXX</a>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <span class="contact-label">Location</span>
+                                <span class="contact-value">Pakistan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-social">
+                        <a href="https://github.com/" target="_blank" class="social-btn github">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://linkedin.com/" target="_blank" class="social-btn linkedin">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper" data-aos="fade-left" data-aos-delay="300">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <div class="form-field">
+                                <input type="text" id="name" placeholder=" " required>
+                                <label for="name"><i class="fas fa-user"></i> Your Name</label>
+                                <div class="form-underline"></div>
+                            </div>
+                            <div class="form-field">
+                                <input type="email" id="email" placeholder=" " required>
+                                <label for="email"><i class="fas fa-envelope"></i> Your Email</label>
+                                <div class="form-underline"></div>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <input type="text" id="subject" placeholder=" " required>
+                            <label for="subject"><i class="fas fa-tag"></i> Subject</label>
+                            <div class="form-underline"></div>
+                        </div>
+                        <div class="form-field">
+                            <textarea id="message" rows="5" placeholder=" " required></textarea>
+                            <label for="message"><i class="fas fa-comment"></i> Your Message</label>
+                            <div class="form-underline"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
+                            <span class="btn-text">Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                            <div class="btn-ripple"></div>
+                        </button>
+                        <div class="form-success" id="formSuccess">
+                            <i class="fas fa-check-circle"></i> Message sent successfully!
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-text">MHS<span class="dot">.</span></span>
+                <p>Muhammad Hassan Sharjeel</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:muhammadhassan@email.com"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Muhammad Hassan Sharjeel. All rights reserved.</p>
+            <p>Crafted with <i class="fas fa-heart" style="color: var(--accent)"></i> and passion</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
